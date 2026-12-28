@@ -16,8 +16,13 @@ models/*
 data/*
 !data/.gitkeep
 !data/sample_reviews.csv
+!data/corpus/
+!data/corpus/*.md
+!data/eval/
+!data/eval/*.jsonl
 mlruns/
 mlflow.db
+data/chroma/
 
 # Éditeurs et système
 .vscode/
@@ -44,6 +49,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!.env.rag.example
+!.env.rag.example
 .streamlit/secrets.toml
 .pytest_cache/
 .venv/
@@ -52,6 +59,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!.env.rag.example
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

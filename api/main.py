@@ -14,7 +14,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import load_model
+from api.rag_router import router as rag_router
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
+from rag.generate import RagPipeline
 
 logging.basicConfig(
     level=logging.INFO,
@@ -30,6 +32,7 @@ async def lifespan(app: FastAPI):
     logger.info("Démarrage de l'API...")
 
     app.state.classifier = load_model()
+    app.state.rag = RagPipeline()
 
     logger.info(
         "Modèle chargé : %s",
@@ -47,6 +50,8 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+app.include_router(rag_router)
 
 app.add_middleware(
     CORSMiddleware,
